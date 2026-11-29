@@ -5,7 +5,7 @@
 # so no extra packages are needed to template content at build time.
 # Digest-pinned: reproducible builds even if the tag moves. Bump with
 # `docker buildx imagetools inspect nginx:1.31-alpine` and update both stages.
-FROM nginx:1.31-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2 AS build
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae AS build
 
 ARG BUILD_VERSION=dev
 ARG BUILD_DATE=unknown
@@ -16,7 +16,7 @@ RUN /tmp/render.sh /src/index.html > /src/index.html.rendered \
     && mv /src/index.html.rendered /src/index.html
 
 # ---- runtime: minimal static server ----
-FROM nginx:1.31-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 
 # Redeclare build args in this stage (ARG scope is per-stage) so the
 # provenance labels below can record what the image was stamped with.
